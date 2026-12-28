@@ -154,7 +154,7 @@ public class CallerIdProvider extends ContentProvider {
                 return bytesToAssetFileDescriptor(customer.getImage());
             } else {
                 // fallback image from resources
-                return mContext.getResources().openRawResourceFd(R.drawable.logo_customerdb_raw);
+                return mContext.getResources().openRawResourceFd(R.drawable.logo_imperio);
             }
         }
         return null;
