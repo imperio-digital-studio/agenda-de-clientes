@@ -515,7 +515,7 @@ public class MainActivity extends Material3AppCompatActivity implements Navigati
                 e.printStackTrace();
             }
         } else {
-            backgroundLogo.setImageResource(R.drawable.ic_customerdb_gray);
+            backgroundLogo.setImageResource(R.mipmap.ic_launcher);
             backgroundLogo.setAlpha(0.05f);
         }
     }
@@ -566,6 +566,10 @@ public class MainActivity extends Material3AppCompatActivity implements Navigati
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
         DrawerLayout drawer = findViewById(R.id.drawerLayoutMain);
         switch(item.getItemId()) {
+            case R.id.nav_donate:
+                drawer.closeDrawer(GravityCompat.START);
+                DonateDialog.show(this);
+                break;
             case R.id.nav_information:
                 Intent aboutIntent = new Intent(me, AboutActivity.class);
                 startActivityForResult(aboutIntent, ABOUT_REQUEST);
@@ -680,7 +684,6 @@ public class MainActivity extends Material3AppCompatActivity implements Navigati
         incrementStartedCounter();
         refreshSyncIcon();
         checkSnackbarMessage();
-        showAdOtherApps();
     }
 
     @Override
@@ -1551,7 +1554,7 @@ public class MainActivity extends Material3AppCompatActivity implements Navigati
         if(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT) {
             PrintManager printManager = (PrintManager) this.getSystemService(Context.PRINT_SERVICE);
             if(printManager != null) {
-                String jobName = "Customer Database";
+                String jobName = "Agenda de Clientes";
                 PrintAttributes pa = new PrintAttributes.Builder()
                         .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
                         .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
@@ -1644,57 +1647,17 @@ public class MainActivity extends Material3AppCompatActivity implements Navigati
         }
     }
 
-    private void showAdLicense() {
-        Snackbar.make(
-                findViewById(R.id.coordinatorLayoutInner),
-                getResources().getString(R.string.not_licensed),
-                Snackbar.LENGTH_LONG)
-                .setAction(getResources().getString(R.string.fix), new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Intent aboutIntent = new Intent(me, AboutActivity.class);
-                        startActivity(aboutIntent);
-                    }
-                })
-                .show();
-    }
+    private void showAdLicense() { checkBirthdays(); }
 
-    private void showAdOtherApps() {
-        if(mSettings.getInt("started", 0) % 12 == 0
-                && mSettings.getInt("ad-other-apps-shown", 0) < 2) {
-            // increment counter
-            SharedPreferences.Editor editor = mSettings.edit();
-            editor.putInt("ad-other-apps-shown", mSettings.getInt("ad-other-apps-shown", 0)+1);
-            editor.apply();
-
-            // show ad "other apps"
-            final Dialog ad = new Dialog(this);
-            ad.requestWindowFeature(Window.FEATURE_NO_TITLE);
-            ad.setContentView(R.layout.dialog_otherapps);
-            ad.setCancelable(true);
-            ad.findViewById(R.id.buttonRateCustomerDB).setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    openPlayStore(me, getPackageName());
-                    ad.hide();
-                }
-            });
-            ad.findViewById(R.id.linearLayoutRateStars).setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    openPlayStore(me, getPackageName());
-                    ad.hide();
-                }
-            });
-            ad.show();
-        }
-    }
     static void openPlayStore(Activity activity, String appId) {
         try {
-            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + appId)));
-        } catch (android.content.ActivityNotFoundException ignored) {
-            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + appId)));
-        }
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://imperio-digital-studio.github.io/agenda-de-clientes/")));
+        } catch (Exception ignored) {}
+    }
+
+    // Area fixa de doacao (botao na tela inicial e item no menu)
+    public void onClickDonate(View view) {
+        DonateDialog.show(this);
     }
 
     private void incrementStartedCounter() {

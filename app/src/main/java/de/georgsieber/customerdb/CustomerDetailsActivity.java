@@ -355,6 +355,9 @@ public class CustomerDetailsActivity extends Material3AppCompatActivity {
     private final static int CMI_POST_ADDRESS_CPY = 16;
     private final static int CMI_GROUP_CPY = 14;
     private final static int CMI_NOTES_CPY = 15;
+    private final static int CMI_PHOME_WHATS = 20;
+    private final static int CMI_PMOBILE_WHATS = 21;
+    private final static int CMI_PWORK_WHATS = 22;
 
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
@@ -362,18 +365,21 @@ public class CustomerDetailsActivity extends Material3AppCompatActivity {
         if(v == mButtonPhoneHomeMore) {
             menu.setHeaderTitle(mCurrentCustomer.mPhoneHome);
             menu.add(0, CMI_PHOME_CALL, 0, getString(R.string.do_call));
+            menu.add(0, CMI_PHOME_WHATS, 0, getString(R.string.whatsapp_message));
             menu.add(0, CMI_PHOME_MSG, 0, getString(R.string.send_message));
             menu.add(0, CMI_PHOME_CPY, 0, getString(R.string.copy_to_clipboard));
         }
         else if(v == mButtonPhoneMobileMore) {
             menu.setHeaderTitle(mCurrentCustomer.mPhoneMobile);
             menu.add(0, CMI_PMOBILE_CALL, 0, getString(R.string.do_call));
+            menu.add(0, CMI_PMOBILE_WHATS, 0, getString(R.string.whatsapp_message));
             menu.add(0, CMI_PMOBILE_MSG, 0, getString(R.string.send_message));
             menu.add(0, CMI_PMOBILE_CPY, 0, getString(R.string.copy_to_clipboard));
         }
         else if(v == mButtonPhoneWorkMore) {
             menu.setHeaderTitle(mCurrentCustomer.mPhoneWork);
             menu.add(0, CMI_PWORK_CALL, 0, getString(R.string.do_call));
+            menu.add(0, CMI_PWORK_WHATS, 0, getString(R.string.whatsapp_message));
             menu.add(0, CMI_PWORK_MSG, 0, getString(R.string.send_message));
             menu.add(0, CMI_PWORK_CPY, 0, getString(R.string.copy_to_clipboard));
         }
@@ -431,6 +437,18 @@ public class CustomerDetailsActivity extends Material3AppCompatActivity {
                 toClipboard(mCurrentCustomer.mPhoneWork);
                 return true;
 
+            case CMI_PHOME_WHATS:
+                WhatsAppHelper.open(this, mCurrentCustomer.mPhoneHome,
+                        String.format(getString(R.string.whatsapp_reminder_text), mCurrentCustomer.getFullName(false)));
+                return true;
+            case CMI_PMOBILE_WHATS:
+                WhatsAppHelper.open(this, mCurrentCustomer.mPhoneMobile,
+                        String.format(getString(R.string.whatsapp_reminder_text), mCurrentCustomer.getFullName(false)));
+                return true;
+            case CMI_PWORK_WHATS:
+                WhatsAppHelper.open(this, mCurrentCustomer.mPhoneWork,
+                        String.format(getString(R.string.whatsapp_reminder_text), mCurrentCustomer.getFullName(false)));
+                return true;
             case CMI_EMAIL_MSG:
                 onClickEmailLink(null);
                 return true;
@@ -467,7 +485,7 @@ public class CustomerDetailsActivity extends Material3AppCompatActivity {
         if(android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT) {
             PrintManager printManager = (PrintManager) this.getSystemService(Context.PRINT_SERVICE);
             if(printManager != null) {
-                String jobName = "Customer Database";
+                String jobName = "Agenda de Clientes";
                 PrintAttributes pa = new PrintAttributes.Builder()
                         .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
                         .setMediaSize(PrintAttributes.MediaSize.ISO_A4)

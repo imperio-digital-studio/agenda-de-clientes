@@ -1,0 +1,8 @@
+Agenda de Clientes — cadastro de clientes grátis e sem internet, da Império Digital.
+
+Guarde nome, celular, endereço, aniversário e observações dos seus clientes separados dos contatos pessoais. Veja os aniversários chegando e chame no WhatsApp com lembrete pronto. Agenda de compromissos, vales-presente, busca, grupos, campos extras, importar/exportar CSV e VCF, imprimir em PDF.
+
+Sem mensalidade, sem propaganda, sem conta, sem limite de clientes e funcionando sem internet: seus dados ficam só no seu aparelho. Tema claro, escuro e automático, tudo em português.
+
+Apoie o projeto (opcional): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+Código aberto GPL-3.0: https://github.com/imperio-digital-studio/agenda-de-clientes

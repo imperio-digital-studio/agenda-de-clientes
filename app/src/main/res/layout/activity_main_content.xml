@@ -41,7 +41,7 @@
                 android:id="@+id/imageBackgroundLogo"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                app:srcCompat="@drawable/ic_customerdb_gray"
+                android:src="@mipmap/ic_launcher"
                 android:alpha="0.05"
                 android:layout_margin="32dp"
                 android:contentDescription="Logo Background"
@@ -123,7 +123,7 @@
                         android:id="@+id/imageViewInputOnlyModeLogo"
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/logo_vendor"
+                        android:src="@drawable/logo_imperio"
                         android:layout_gravity="center"
                         android:layout_marginRight="15dp"/>
                     <TextView
@@ -191,7 +191,7 @@
                         android:id="@+id/imageViewLockLogo"
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/logo_vendor"
+                        android:src="@drawable/logo_imperio"
                         android:layout_gravity="center"
                         android:layout_marginRight="15dp"/>
                     <TextView
@@ -234,6 +234,27 @@
                 android:scaleType="center"
                 android:contentDescription="@string/new_customer" />
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="8dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/imperio_digital" />
+            <Button
+                android:id="@+id/buttonDonateHome"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="onClickDonate"
+                android:text="@string/donate_title" />
+        </LinearLayout>
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottomNavigation"

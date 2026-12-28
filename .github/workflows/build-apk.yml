@@ -1,0 +1,48 @@
+name: "Compilar APK (Agenda de Clientes)"
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Teste no emulador (Agenda de Clientes)"]
+    types: [completed]
+    branches: [master]
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar plataforma Android 37
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" || true
+      - name: Compilar APK standalone
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew assembleStandaloneRelease 2>&1 | tee build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agenda-de-clientes-apk-e-log
+          path: |
+            app/build/outputs/apk/standalone/release/agenda-de-clientes.apk
+            build.log
+          if-no-files-found: ignore
+      - name: Publicar APK na Release v1.0.0
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/standalone/release/agenda-de-clientes.apk agenda-de-clientes-v1.0.0.apk
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "Agenda de Clientes v1.0.0" --notes "Cadastro de clientes grátis e sem internet, aniversários e lembrete no WhatsApp — da Império Digital. Sem mensalidade, sem propaganda, sem conta, sem limite de clientes. Baixe o APK abaixo e instale no Android. Apoie: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
+          gh release upload v1.0.0 agenda-de-clientes-v1.0.0.apk --clobber

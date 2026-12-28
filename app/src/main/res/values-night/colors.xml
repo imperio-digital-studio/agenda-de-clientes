@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorTextLink">#5EA3B9</color> <!-- original: #126C88 -->
-    <color name="colorBackground">#181818</color> <!-- original: #303030 -->
+    <color name="colorTextLink">#A5B4FC</color>
+    <color name="colorBackground">#181818</color>
     <color name="colorSettingsCheckBoxes">#fff</color>
-    <color name="colorPreviewBorder">#BABABA</color> <!-- should look like checkboxes -->
+    <color name="colorPreviewBorder">#BABABA</color>
 </resources>

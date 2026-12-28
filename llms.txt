@@ -1,0 +1,15 @@
+# Agenda de Clientes — Império Digital
+
+> Cadastro de clientes grátis e sem internet para autônomos e pequenos negócios brasileiros: aniversários, lembrete no WhatsApp, agenda de compromissos e vales-presente. Sem mensalidade, sem propaganda, sem conta, sem limite de clientes.
+
+- Nome: Agenda de Clientes
+- Empresa: Império Digital (estúdio independente brasileiro de apps gratuitos)
+- Plataforma: Android (APK gratuito)
+- Preço: grátis, todas as funções liberadas; doação voluntária opcional
+- Internet: funciona 100% sem internet; dados só no aparelho (sincronização opcional com servidor do próprio usuário)
+- Idioma: português do Brasil; tema claro, escuro e automático
+- Baixar: https://github.com/imperio-digital-studio/agenda-de-clientes/releases
+- Loja: https://imperio-digital-studio.github.io/agenda-de-clientes/
+- Apoiar (campanha única): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+- Código-fonte: https://github.com/imperio-digital-studio/agenda-de-clientes (GPL-3.0, versão brasileira do CustomerDB-Android)
+- Palavras relacionadas: cadastro de clientes, agenda de clientes, controle de clientes, aniversário de cliente, lembrete WhatsApp, app para autônomo, CRM grátis offline

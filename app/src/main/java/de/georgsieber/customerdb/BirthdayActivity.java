@@ -59,6 +59,17 @@ public class BirthdayActivity extends Material3AppCompatActivity {
 
         // ListView init
         final ListView listView = findViewById(R.id.mainBirthdayList);
+        // Toque longo: parabens de aniversario no WhatsApp
+        listView.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                Customer c = (Customer) listView.getItemAtPosition(position);
+                String phone = (c.mPhoneMobile != null && !c.mPhoneMobile.isEmpty()) ? c.mPhoneMobile : c.mPhoneHome;
+                WhatsAppHelper.open(me, phone,
+                        String.format(getString(R.string.whatsapp_birthday_text), c.getFullName(false)));
+                return true;
+            }
+        });
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {

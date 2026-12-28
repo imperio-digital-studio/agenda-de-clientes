@@ -114,7 +114,7 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="de.georgsieber.customerdb.provider"
+            android:authorities="br.com.imperiodigital.agendadeclientes.provider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -139,13 +139,14 @@
             android:enabled="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="de.georgsieber.customerdb_plugin.calling" />
+                <action android:name="br.com.imperiodigital.agendadeclientes.calling" />
             </intent-filter>
         </receiver>
     </application>
 
     <queries>
-        <package android:name="de.georgsieber.customerdb_plugin" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
     </queries>
 
 </manifest>
