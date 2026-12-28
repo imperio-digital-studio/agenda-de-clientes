@@ -16,6 +16,9 @@ android {
     }
     buildTypes {
         release {
+            // Assinatura de teste gerada no GitHub Actions; trocar pela chave
+            // propria da Imperio Digital antes de Play Store/F-Droid oficial.
+            signingConfig signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             applicationVariants.all { variant ->
