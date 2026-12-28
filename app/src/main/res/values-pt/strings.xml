@@ -28,17 +28,6 @@
         <item quantity="one">Um item selecionado</item>
         <item quantity="other">%d itens selecionados</item>
     </plurals>
-    <string name="copyright">Império Digital 👑 — apps grátis em português</string>
-    <string name="developer_website">https://imperio-digital-studio.github.io/agenda-de-clientes/</string>
-    <string name="developer_email">https://github.com/imperio-digital-studio/agenda-de-clientes</string>
-    <string name="help_website">https://imperio-digital-studio.github.io/agenda-de-clientes/</string>
-    <string name="terms_website">https://github.com/imperio-digital-studio/agenda-de-clientes/blob/master/PRIVACY.md</string>
-    <string name="repo_link">https://github.com/imperio-digital-studio/agenda-de-clientes</string>
-    <string name="server_repo_link">https://github.com/schorschii/CustomerDB-Server</string>
-    <string name="unlock_api">https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos</string>
-    <string name="callerid_authority">br.com.imperiodigital.agendadeclientes.callerid</string>
-    <string name="plugin_app_package_name">br.com.imperiodigital.agendadeclientes</string>
-    <string name="plugin_app_url">https://imperio-digital-studio.github.io/agenda-de-clientes/</string>
     <string name="app_name">Agenda de Clientes</string>
     <string name="version">Versão %1$s</string>
     <string name="simplecustomermanagement">Cadastro de clientes grátis e sem internet, aniversários e lembrete no WhatsApp</string>
